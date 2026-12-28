@@ -1,0 +1,76 @@
+name: Sync hummingbirds and publish website
+
+on:
+  workflow_dispatch:
+    inputs:
+      sync_birds:
+        description: Import the banding log and gallery before publishing
+        type: boolean
+        default: true
+      allow_edits:
+        description: Allow edited or removed birds (check only if you changed existing rows on purpose)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+concurrency:
+  group: hummingbird-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.sync_birds
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/sync-requirements.txt
+      - name: Import public records and photos
+        env:
+          BANDING_LOG_ID: ${{ secrets.BANDING_LOG_ID }}
+          HUMMINGBIRD_GALLERY_ID: ${{ secrets.HUMMINGBIRD_GALLERY_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          ALLOW_EDITS: ${{ inputs.allow_edits }}
+        run: python scripts/sync_hummingbirds.py
+      - name: Save updated map and gallery
+        run: |
+          git add -- assets/hummingbirds wintering-hummingbirds.html
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync wintering hummingbird records'
+            git push origin HEAD:main
+          fi
+
+  publish:
+    if: always() && github.ref == 'refs/heads/main' && (needs.sync.result == 'success' || needs.sync.result == 'skipped')
+    needs: sync
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Assemble static site
+        run: |
+          mkdir -p _site
+          git archive HEAD -- '*.html' assets | tar -x -C _site
+          test -f _site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
