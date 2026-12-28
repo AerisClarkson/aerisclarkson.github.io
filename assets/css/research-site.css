@@ -46,6 +46,8 @@ p { max-width: 70ch; }
 .site-figure { margin: 0; }
 .site-figure figcaption { color: var(--site-muted); margin-block-start: .45rem; font-size: .875rem; }
 .site-photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: center 36%; border-radius: .65rem; }
+.site-square { aspect-ratio: 1; }
+.site-panel .site-card-title { margin-block-start: 1rem; }
 .site-portrait { aspect-ratio: 1; object-position: center 60%; }
 .site-hummingbird-photo { object-position: center 34%; }
 .site-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; }
