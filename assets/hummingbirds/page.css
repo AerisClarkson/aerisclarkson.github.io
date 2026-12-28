@@ -19,10 +19,7 @@ section { margin-block: 2.5rem; }
 }
 .map { overflow: hidden; border: 1px solid var(--site-border, #cad9d6); border-radius: .7rem; }
 .map-scene { position: relative; transform-origin: top left; transition: transform .4s ease; }
-.map-scene.is-zoomed {
-  transform: translate(50%, 50%) scale(2.2) translate(var(--map-x), var(--map-y));
-}
-.map-scene.is-zoomed .marker { scale: .455; }
+.map-scene { transform: translate(50%, 50%) scale(var(--map-scale, 1)) translate(var(--map-x, -50%), var(--map-y, -50%)); }
 @media (prefers-reduced-motion: reduce) {
   .map-scene { transition: none; }
 }
@@ -31,7 +28,7 @@ section { margin-block: 2.5rem; }
 .gallery-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
 .gallery-actions button { padding: .35rem .65rem; }
 .map img { width: 100%; height: auto; display: block; }
-.marker { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; width: clamp(1.35rem, 5vw, 2rem); height: clamp(1.35rem, 5vw, 2rem); padding: 0; }
+.marker { position: absolute; transform: translate(-50%, -50%) scale(calc(1 / var(--map-scale, 1))); border-radius: 50%; width: 1.6rem; height: 1.6rem; padding: 0; }
 button, select { font: inherit; cursor: pointer; }
 button { background: var(--site-bg, #fcfaf5); color: var(--site-link, #24636b); border: 1px solid var(--site-link, #24636b); border-radius: .4rem; }
 .gallery-actions button:hover, dialog button:hover { background: var(--site-panel, #e7f1ef); }

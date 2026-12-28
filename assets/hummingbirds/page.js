@@ -55,17 +55,30 @@ function showProfile(bird) {
   profile.showModal();
 }
 
+// Zoom the map to fit the given county centers, or show all of Texas if there are none.
+function frameMap(points) {
+  let scale = 1, x = 50, y = 50;
+  if (points.length) {
+    const [left, top] = [0, 1].map(axis => Math.min(...points.map(point => point[axis])));
+    const [right, bottom] = [0, 1].map(axis => Math.max(...points.map(point => point[axis])));
+    scale = Math.max(1, Math.min(4.5, 82 / Math.max(right - left, bottom - top, 1)));
+    const edge = 50 / scale;
+    x = Math.min(100 - edge, Math.max(edge, (left + right) / 2));
+    y = Math.min(100 - edge, Math.max(edge, (top + bottom) / 2));
+  }
+  scene.style.setProperty("--map-scale", scale);
+  scene.style.setProperty("--map-x", -x + "%");
+  scene.style.setProperty("--map-y", -y + "%");
+}
+
 function render() {
   const matching = records.filter(bird =>
     (!species.value || bird.species === species.value) && (!season.value || bird.season === season.value)
   );
   const selected = county.value;
-  const center = counties[selected];
-  scene.classList.toggle("is-zoomed", Boolean(center));
-  if (center) {
-    scene.style.setProperty("--map-x", -center[0] + "%");
-    scene.style.setProperty("--map-y", -center[1] + "%");
-  }
+  frameMap(counties[selected]
+    ? [counties[selected]]
+    : [...new Set(matching.map(bird => bird.county))].map(name => counties[name]).filter(Boolean));
   resetButton.hidden = !selected && !showAll;
   element("gallery-title").textContent = selected ? selected + " County birds" : "Bird gallery";
 
