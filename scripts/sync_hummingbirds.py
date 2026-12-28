@@ -12,7 +12,7 @@ from urllib.parse import quote
 from xml.etree import ElementTree
 
 from openpyxl import load_workbook
-from PIL import Image, ImageOps
+from PIL import Image, ImageCms, ImageOps
 
 DATA = Path(__file__).resolve().parent
 DRIVE = "https://www.googleapis.com/drive/v3/files"
@@ -20,9 +20,9 @@ SHEETS = "https://sheets.googleapis.com/v4/spreadsheets"
 TABS = {"texaswinteringvagranthummingbirdsbanded", "texaswinteringvagranthummingb"}
 FIELDS = ("species", "county", "date", "age", "sex")
 CODES = {"ALHU": "Allen's", "BCHU": "Black-chinned", "BTHU": "Broad-tailed",
-         "RTHU": "Ruby-throated", "RUHU": "Rufous", "CAHU": "Calliope", "ANHU": "Anna's"}
+         "RTHU": "Ruby-throated", "RUHU": "Rufous", "CAHU": "Calliope", "ANHU": "Anna's", "BBIH": "Broad-billed"}
 PHOTO_NAME = re.compile(
-    r"(.+?)\s+(\d{1,2})[_.-](\d{1,2})[_.-](\d{4})\s+(AHY|ASY|HY|SY|U)\s+([MFU])(?:\s+\d+)?$", re.I
+    r"(.+?)\s+(\d{1,2})[/_.-](\d{1,2})[/_.-](\d{4})\s+(AHY|ASY|HY|SY|U)\s+([MFU])(?:\s+\d+)?\s*$", re.I
 )
 IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
 MAX_IMAGE_BYTES = 32 * 1024**2
@@ -211,7 +211,11 @@ def render_photo(data, suffix):
         from pillow_heif import register_heif_opener
         register_heif_opener()
     with Image.open(BytesIO(data)) as photo:
+        profile = photo.info.get("icc_profile")
         image = ImageOps.exif_transpose(photo).convert("RGB")
+        if profile:  # Phone photos use a wide-gamut profile; convert so colors survive stripping it.
+            image = ImageCms.profileToProfile(image, ImageCms.ImageCmsProfile(BytesIO(profile)),
+                                              ImageCms.createProfile("sRGB"))
         image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
         image.info.clear()
         result = BytesIO()

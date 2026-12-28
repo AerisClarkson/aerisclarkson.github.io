@@ -306,6 +306,81 @@ const hummingbirdRecords = [
       "bird-24-1.webp"
     ],
     "story": ""
+  },
+  {
+    "species": "Rufous",
+    "county": "Brazos",
+    "date": "2026-12-16",
+    "age": "HY",
+    "sex": "M",
+    "season": "2026\u20132027",
+    "photos": [
+      "sync-32c87466ce0755380551d2b2.webp",
+      "sync-4d65b8545484fccf37194ebf.webp"
+    ],
+    "story": ""
+  },
+  {
+    "species": "Rufous",
+    "county": "Brazos",
+    "date": "2026-12-16",
+    "age": "HY",
+    "sex": "F",
+    "season": "2026\u20132027",
+    "photos": [
+      "sync-79957b25e24d1cd6502142df.webp",
+      "sync-31dbf91fa3e08d55c60ac1eb.webp"
+    ],
+    "story": ""
+  },
+  {
+    "species": "Rufous",
+    "county": "Brazos",
+    "date": "2026-12-16",
+    "age": "HY",
+    "sex": "F",
+    "season": "2026\u20132027",
+    "photos": [
+      "sync-fb695715d5ecac0b61c42af6.webp",
+      "sync-5ff2e60752cf3041f03aeacd.webp",
+      "sync-bf088468ac5185da26c698a7.webp",
+      "sync-862945510d0fe61a59d1c6b2.webp"
+    ],
+    "story": ""
+  },
+  {
+    "species": "Rufous",
+    "county": "Rains",
+    "date": "2026-12-22",
+    "age": "AHY",
+    "sex": "F",
+    "season": "2026\u20132027",
+    "photos": [
+      "sync-ea85518ae6671dc370facf0c.webp",
+      "sync-040bf58e1e3ca6133455e05f.webp",
+      "sync-c6ed01d14640b1cc8aaaaab4.webp",
+      "sync-b12a3dddc52e95508bda8670.webp",
+      "sync-ee7f35e44bf2c8408ad855a9.webp"
+    ],
+    "story": ""
+  },
+  {
+    "species": "Broad-billed",
+    "county": "Bosque",
+    "date": "2026-12-27",
+    "age": "AHY",
+    "sex": "M",
+    "season": "2026\u20132027",
+    "photos": [
+      "sync-605c7a4b5bc182473a4274bb.webp",
+      "sync-43fc003bbd994a4dda133072.webp",
+      "sync-4582b3c471be0d376fd4193c.webp",
+      "sync-4df3bc18b9261af8c83796e8.webp",
+      "sync-c3d622913d171aec6cac5fca.webp",
+      "sync-2a6ebeaccb1d9ce78bec1a45.webp",
+      "sync-0afb21c7375694f657340575.webp"
+    ],
+    "story": ""
   }
 ];
 
