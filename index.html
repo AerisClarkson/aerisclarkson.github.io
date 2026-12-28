@@ -1,257 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aeris Clarkson studies avian movement and seasonal ecology at Texas A&amp;M University.">
   <title>Aeris Clarkson | Avian Movement Ecology</title>
-  <meta name="description" content="Aeris Clarkson studies winter movements of American Oystercatchers and wintering hummingbird demography at Texas A&amp;M University.">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!--
-    Template: iPortfolio by BootstrapMade
-    https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-    License: https://bootstrapmade.com/license/
-  -->
-  <style>
-    :root {
-      color-scheme: dark;
-      --background-color: #000;
-      --default-color: #e0e9f4;
-      --heading-color: #f3f7ff;
-      --accent-color: #8acaff;
-      --contrast-color: #061220;
-      --surface-color: #0d1a2a;
-    }
-
-    .portfolio-container {
-      max-width: 72rem;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 5vw, 3rem);
-    }
-
-    .site-header {
-      background: var(--background-color);
-      border-bottom: 1px solid #273f58;
-    }
-
-    .site-header .portfolio-container,
-    .site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .5rem 1.5rem;
-    }
-
-    .site-header .portfolio-container {
-      justify-content: space-between;
-      padding-block: .9rem;
-    }
-
-    .site-brand {
-      color: var(--heading-color);
-      font-weight: 700;
-      font-size: 1.125rem;
-    }
-
-    .site-nav a {
-      padding-block: .35rem;
-    }
-
-    .intro {
-      background: #091524;
-      padding-block: clamp(2rem, 5vw, 4rem);
-    }
-
-    .intro h1 {
-      font-size: clamp(2.4rem, 6vw, 4.75rem);
-      font-weight: 700;
-      letter-spacing: -.045em;
-      margin-bottom: .5rem;
-    }
-
-    .intro-subtitle {
-      color: var(--accent-color);
-      font-size: 1.2rem;
-      font-weight: 600;
-    }
-
-    .intro-summary {
-      max-width: 34rem;
-      font-size: 1.125rem;
-    }
-
-    .research-button {
-      background: var(--accent-color);
-      color: var(--contrast-color);
-      font-weight: 600;
-    }
-
-    .research-button:hover,
-    .research-button:focus-visible {
-      background: #b4deff;
-      color: var(--contrast-color);
-    }
-
-    .field-photo {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: .75rem;
-    }
-
-    .intro-photo {
-      aspect-ratio: 5 / 4;
-      object-fit: cover;
-      object-position: center 40%;
-    }
-
-    .portfolio-section {
-      padding-block: clamp(2rem, 5vw, 4rem);
-    }
-
-    .featured-project {
-      background: var(--surface-color);
-      border-inline-start: .25rem solid var(--accent-color);
-      border-radius: .5rem;
-      padding: clamp(1.25rem, 4vw, 2.5rem);
-    }
-
-    .featured-project p,
-    .about-copy {
-      max-width: 68ch;
-    }
-
-    .research-projects {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .featured-project > :last-child {
-      margin-bottom: 0;
-    }
-
-    #about {
-      background: #091524;
-    }
-
-    .about-photo {
-      max-height: 18rem;
-      object-fit: cover;
-    }
-
-    .site-nav a,
-    main a:not(.btn) {
-      text-decoration: underline;
-      text-underline-offset: .2em;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/research-site.css">
 </head>
-
-<body class="index-page">
+<body>
   <header class="site-header">
-    <div class="portfolio-container">
-      <a href="#home" class="site-brand">Aeris Clarkson</a>
+    <div class="site-shell site-bar">
+      <a class="site-name" href="index.html">Aeris Clarkson</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#research">Research</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="research.html">Research</a>
         <a href="wintering-hummingbirds.html">Wintering Hummingbirds</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
       </nav>
     </div>
   </header>
-
-  <main id="home">
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="portfolio-container">
-        <div class="row align-items-center gy-4 gx-lg-5">
-          <div class="col-md-7">
-            <h1 id="intro-title">Aeris Clarkson</h1>
-            <p class="intro-subtitle">Avian movement ecology · Texas A&amp;M University</p>
-            <p class="intro-summary">I study how birds move and use space across the annual cycle. My master’s research uses GPS tracking to follow American Oystercatchers through the winter along the Texas coast.</p>
-            <a class="btn research-button px-4 py-2" href="#research">Explore my research</a>
-          </div>
-          <div class="col-md-5">
-            <img src="assets/img/Aeris_AMOY.JPG" alt="Aeris Clarkson during American Oystercatcher fieldwork" class="field-photo intro-photo" fetchpriority="high" width="2801" height="2700">
-          </div>
+  <main class="site-shell site-main">
+    <section class="site-intro">
+      <div>
+        <h1>Aeris Clarkson</h1>
+        <p class="site-kicker">Avian movement ecology · Texas A&amp;M University</p>
+        <p class="site-lead">I’m a master’s student in the Butler Avian Ecology Lab. I study where birds go and how they use space throughout the year.</p>
+        <p>I use GPS tracking to follow American Oystercatchers along the Texas coast and bird banding to study hummingbirds that spend the winter in Texas.</p>
+        <div class="site-jumps">
+          <a class="site-button" href="research.html">Explore my research</a>
+          <a href="wintering-hummingbirds.html#report">Report a winter hummingbird</a>
         </div>
       </div>
+      <figure class="site-figure">
+        <img class="site-photo" src="assets/img/Aeris_AMOY.JPG" alt="Aeris Clarkson holding two American Oystercatcher chicks during fieldwork" width="2801" height="2700">
+        <figcaption>American Oystercatcher banding on the Texas coast.</figcaption>
+      </figure>
     </section>
-
-    <section id="research" class="portfolio-section" aria-labelledby="research-title">
-      <div class="portfolio-container">
-        <h2 id="research-title" class="mb-4">Research</h2>
-
-        <div class="research-projects">
-          <article class="featured-project">
-            <h3>Winter movements of American Oystercatchers</h3>
-            <p class="mb-0">Where do American Oystercatchers go after breeding, and which areas do they use through the winter? I use GPS transmitters to follow individual birds along the Texas coast and compare how their movements and space use vary. These tracks can help identify wintering areas for future monitoring and conservation.</p>
-          </article>
-
-          <article class="featured-project">
-            <h3>Day and night during the breeding season</h3>
-            <p>I also use GPS tracking to compare daytime and nighttime home ranges of breeding American Oystercatchers and to see how that overlap varies among individuals.</p>
-            <a href="https://wilsonsociety.org/awards/student-presentation-awards/lynds-jones-prize/">2026 Lynds Jones Prize</a>
-          </article>
-
-          <article class="featured-project">
-            <h3>Wintering hummingbird ecology</h3>
-            <p>I use banding records to study how the age and sex composition of wintering Rufous Hummingbirds varies across the eastern United States.</p>
-            <a href="https://artsci.tamu.edu/biology/updates/beyond-the-backyard.html">Read about the Rufous Hummingbird study</a>
-          </article>
-
-          <article class="featured-project">
-            <h3>Easterwood Banding Station</h3>
-            <p>I coordinate bird banding at Texas A&amp;M’s Ecology &amp; Natural Resources Teaching Area. We use capture and recapture records to study how long birds stay and which individuals return. I also train students in field methods and mentor their research projects.</p>
-            <a href="https://butlerbirdlab.github.io/banding-station.html">Visit the Easterwood Banding Station</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="portfolio-section" aria-labelledby="about-title">
-      <div class="portfolio-container">
-        <div class="row align-items-center gy-4 gx-lg-5">
-          <div class="col-md-8">
-            <h2 id="about-title">About</h2>
-            <p class="about-copy mb-0">I’m a master’s student in the Butler Avian Ecology Lab at Texas A&amp;M University. I combine bird banding and GPS tagging with spatial analysis to study how individual birds differ in their movements. Before my master’s, I led a Monitoring Avian Productivity and Survivorship (MAPS) field crew in Yosemite.</p>
-          </div>
-          <div class="col-md-4">
-            <img src="assets/img/Aeris_BWHA.jpg" alt="Aeris Clarkson holding a hawk" class="field-photo about-photo" loading="lazy" width="4032" height="3024">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="portfolio-section" aria-labelledby="contact-title">
-      <div class="portfolio-container">
-        <h2 id="contact-title">Contact</h2>
-        <p class="mb-0"><a href="mailto:aerisclarkson@tamu.edu">aerisclarkson@tamu.edu</a></p>
-      </div>
+    <section class="site-pair" id="research" aria-label="Explore the site">
+      <article class="site-panel">
+        <h2>What I study</h2>
+        <p>My projects span oystercatcher movements, hummingbird wintering ecology, and research and student training at Easterwood Banding Station.</p>
+        <a href="research.html">Current and previous research</a>
+      </article>
+      <article class="site-panel">
+        <h2>Wintering hummingbirds in Texas</h2>
+        <p>Explore the birds we’ve banded by county. If a hummingbird is visiting your feeder in winter, I’d like to hear about it.</p>
+        <a href="wintering-hummingbirds.html">Explore the project</a>
+      </article>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="portfolio-container">
-      <div class="copyright text-center">
-        <p>© Aeris Clarkson</p>
-      </div>
-      <div class="credits">
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="site-shell">© Aeris Clarkson</div></footer>
 </body>
-
 </html>

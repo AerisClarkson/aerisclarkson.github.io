@@ -3,18 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about wintering hummingbirds in Texas, explore banding records by county, or report a bird to Aeris Clarkson.">
   <title>Wintering Hummingbirds | Aeris Clarkson</title>
   <link rel="stylesheet" href="assets/hummingbirds/page.css">
+  <link rel="stylesheet" href="assets/css/research-site.css">
 </head>
 <body>
-  <nav aria-label="Main navigation">
-    <a href="index.html">Aeris Clarkson</a>
-    <a href="index.html#research">Research</a>
-    <a href="wintering-hummingbirds.html" aria-current="page">Wintering Hummingbirds</a>
-  </nav>
-  <main>
-    <h1>Wintering Hummingbirds</h1>
-    <p>I band hummingbirds encountered in Texas during the winter and track unusual records from other times of year. This project includes all species in my wintering and vagrant banding log. Explore the records by county or open an individual profile to see its photos and encounter history.</p>
+  <header class="site-header">
+    <div class="site-shell site-bar">
+      <a class="site-name" href="index.html">Aeris Clarkson</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="wintering-hummingbirds.html" aria-current="page">Wintering Hummingbirds</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-shell site-main">
+    <section class="site-intro" aria-labelledby="hummingbird-title">
+      <div>
+        <h1 id="hummingbird-title">Wintering Hummingbirds</h1>
+        <p class="site-lead">Some hummingbirds spend the winter in Texas. I band them to learn which species visit, where we encounter them, and whether individual birds return.</p>
+        <p>Explore the map to see the hummingbirds we’ve banded, including unusual records from outside winter.</p>
+        <div class="site-jumps">
+          <a class="site-button" href="#report">Report a winter hummingbird</a>
+          <a href="#explore">Explore the map and gallery</a>
+          <a href="#support">Support fieldwork</a>
+          <a href="#faq">Read the FAQ</a>
+        </div>
+      </div>
+      <figure class="site-figure">
+        <img class="site-photo site-hummingbird-photo" src="assets/hummingbirds/bird-21-1.webp" alt="Close-up of a Rufous Hummingbird in hand during banding" width="900" height="1200">
+        <figcaption>A Rufous Hummingbird banded in Brazos County.</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" id="report" aria-labelledby="report-title">
+      <h2 id="report-title">Do you have a hummingbird visiting this winter?</h2>
+      <p>If a hummingbird is visiting your feeder in Texas, email me so we can talk about whether a banding visit is possible. Include these details if you have them.</p>
+      <ul>
+        <li>Your county or nearest town</li>
+        <li>When you first saw the bird and whether it is still visiting</li>
+        <li>A photo, if you have one</li>
+      </ul>
+      <p>The public map shows banding locations by county.</p>
+      <div class="site-jumps">
+        <a class="site-button" href="mailto:aerisclarkson@tamu.edu?subject=Winter%20hummingbird%20sighting&amp;body=County%20or%20nearest%20town%3A%20%0D%0ADate%20first%20seen%3A%20%0D%0AIs%20the%20bird%20still%20visiting%3F%20">Email me about a hummingbird</a>
+        <a href="mailto:aerisclarkson@tamu.edu">aerisclarkson@tamu.edu</a>
+      </div>
+    </section>
 
     <section class="panel" aria-labelledby="why">
       <h2 id="why">Why band hummingbirds?</h2>
@@ -67,12 +106,23 @@
   <noscript><p>Enable JavaScript to use the filters and open the bird profiles.</p></noscript>
 </section>
 
+    <section class="panel" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Support winter hummingbird banding</h2>
+      <p>I travel to banding sites across Texas to document which hummingbirds spend the winter here and whether individual birds return. If you’d like to help cover fuel costs for these trips, please get in touch.</p>
+      <a class="site-button" href="mailto:aerisclarkson@tamu.edu?subject=Support%20winter%20hummingbird%20banding">Email me about supporting fieldwork</a>
+    </section>
+
     <section class="panel" aria-labelledby="faq">
       <h2 id="faq">Frequently asked questions</h2>
 
       <details>
         <summary>Which species have you documented?</summary>
         <p>The current log includes five species: Allen’s, Black-chinned, Broad-tailed, Ruby-throated, and Rufous Hummingbirds. The gallery shows which counties and dates each species was recorded in.</p>
+      </details>
+
+      <details>
+        <summary>Can I leave my feeder up in the winter?</summary>
+        <p>Yes. Texas Parks and Wildlife notes that a year-round feeder can attract winter visitors such as Rufous Hummingbirds. Hummingbirds will still migrate when they are ready. <a href="https://tpwd.texas.gov/landwater/land/habitats/faq/nongame/bird5.phtml">Read the Texas Parks and Wildlife feeder FAQ</a>.</p>
       </details>
 
       <details>
@@ -92,10 +142,11 @@
 
       <details>
         <summary>What if I see a hummingbird in winter?</summary>
-        <p>Make a note of the date and county, and take a photo if you can. Those details are a useful starting point when sharing an observation.</p>
+        <p>Make a note of the date and county, and take a photo if you can. <a href="#report">Send me your observation</a> if you’d like to discuss a possible banding visit.</p>
       </details>
     </section>
   </main>
+  <footer class="site-footer"><div class="site-shell">© Aeris Clarkson</div></footer>
 
   <dialog id="profile" aria-labelledby="profile-title">
     <form method="dialog"><button>Close profile</button></form>
