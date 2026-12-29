@@ -194,7 +194,7 @@ const hummingbirdRecords = [
       "bird-16-2.webp",
       "bird-16-3.webp"
     ],
-    "story": "When the homeowner messaged me they had a Rufous and Black-chinned Hummingbird visiting their feeders, I was very excited to potentially add two more hummingbirds to our dataset from Brazos County. We got set up early around 6:45am and waited for the Rufous Hummingbird, which was going to the front feeder. After 30 minutes, the hummingbird appeared and quickly entered the trap. When I removed it, I immediately noticed how thin the outer tail feathers were, pointing to it being an Allen's Hummingbird. "
+    "story": "When the homeowner messaged me they had a Rufous and Black-chinned Hummingbird visiting their feeders, I was very excited to potentially add two more hummingbirds to our dataset from Brazos County! We got set up early around 6:45am and waited for the Rufous Hummingbird, which was going to the front feeder. After 30 minutes, the hummingbird appeared and quickly entered the trap. When I removed it, I immediately noticed how thin the outer tail feathers were, pointing to it being an Allen's Hummingbird. After taking some more measurements to rule out a hybrid, we determined that the bird was in fact an Allen's Hummingbird, the first for our project! As of 12/29/2026, this bird is still visiting the homeowner's feeders."
   },
   {
     "species": "Black-chinned",
@@ -207,7 +207,7 @@ const hummingbirdRecords = [
       "bird-17-1.webp",
       "bird-17-2.webp"
     ],
-    "story": ""
+    "story": "This Black-chinned Hummingbird was banded alongside our first Allen's Hummingbird and was only seen visiting the feeder at the back of the house. After catching the Allen's Hummingbird at the front feeder, we headed to the back and waited for the Black-chinned Hummingbird to come in. After setting up the trap around 7:30am, we were first alerted to the bird when we heard it's chirping call from the trees. A few minutes later, it flew down and was successfully caught in our trap and banded. As of 12/29/2026, this bird is still visiting the homeowner's feeders."
   },
   {
     "species": "Black-chinned",
@@ -220,7 +220,7 @@ const hummingbirdRecords = [
       "bird-18-1.webp",
       "bird-18-2.webp"
     ],
-    "story": ""
+    "story": "This hummingbird is especially special to me as he was my grandmother's first wintering hummingbird! After encouraging her to keep her feeder up after fall migration in 2026, I recieved texts frequently throughout the weeks of November that a hummingbird was still visiting the feeder. Knowing that this was much later than any Ruby-throated Hummingbird recorded in the county, I started to suspect that this could be a different species. When we arrived, we set our trap up at first light, and soon after, watched the hummingbird fly into the trap at 6:50am. We immediately knew this was either a Ruby-throated or Black-chinned Hummingbird, but needed to look closer at the details, as this young male had yet to grow in any bright red or purple gorget feathers yet. After taking measurements and examining the primary feathers, we determined that this was a Black-chinned Hummingbird! After sending him on his way, my grandmother decided to name him 'Bobby', and he's still visiting the feeder as of 12/29/2026."
   },
   {
     "species": "Broad-tailed",
