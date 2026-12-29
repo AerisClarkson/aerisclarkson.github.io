@@ -11,7 +11,7 @@ const hummingbirdRecords = [
       "bird-01-2.webp",
       "bird-01-3.webp"
     ],
-    "story": ""
+    "story": "This bird was quite a surprise when we found it in a mist net! During a local banding demonstration for undergraduates, this hatch-year male Black-chinned Hummingbird was the star of the morning and was not caught in the traditional way of us targeting a hummingbird with the usual Hall Trap around a hummingbird feeder. We didn't even know he was around until we caught him in the mist net. This hummingbird was only migrating through and did not stay very long."
   },
   {
     "species": "Rufous",
@@ -194,7 +194,7 @@ const hummingbirdRecords = [
       "bird-16-2.webp",
       "bird-16-3.webp"
     ],
-    "story": ""
+    "story": "When the homeowner messaged me they had a Rufous and Black-chinned Hummingbird visiting their feeders, I was very excited to potentially add two more hummingbirds to our dataset from Brazos County. We got set up early around 6:45am and waited for the Rufous Hummingbird, which was going to the front feeder. After 30 minutes, the hummingbird appeared and quickly entered the trap. When I removed it, I immediately noticed how thin the outer tail feathers were, pointing to it being an Allen's Hummingbird. "
   },
   {
     "species": "Black-chinned",
