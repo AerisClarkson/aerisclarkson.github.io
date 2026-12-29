@@ -24,7 +24,7 @@ section { margin-block: 2.5rem; }
   .map-scene { transition: none; }
 }
 .gallery-panel { min-width: 0; }
-.gallery-panel h3 { margin-block: 0 .35rem; }
+.gallery-panel h3 { margin-block: 1.25rem .75rem; }
 #status { max-width: none; margin-block: 0 .9rem; }
 .gallery-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: .75rem 1rem; }
 .gallery-actions button { padding: .35rem .65rem; }
