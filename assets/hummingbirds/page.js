@@ -127,3 +127,11 @@ function render() {
 }
 
 render();
+
+// Close a bird's profile when the visitor clicks outside the window.
+document.getElementById("profile").addEventListener("click", event => {
+  const box = event.currentTarget.getBoundingClientRect();
+  const outside = event.clientX < box.left || event.clientX > box.right
+    || event.clientY < box.top || event.clientY > box.bottom;
+  if (event.target === event.currentTarget && outside) event.currentTarget.close();
+});
