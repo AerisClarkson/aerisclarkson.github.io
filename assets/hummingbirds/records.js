@@ -24,7 +24,7 @@ const hummingbirdRecords = [
       "bird-02-1.webp",
       "bird-02-2.webp"
     ],
-    "story": ""
+    "story": "After seeing a report of a Rufous Hummingbird on eBird not too far from College Station, I reached out to the homeowner through Facebook and arranged a time to band the bird. This was my first time contacting a homeowner about our new wintering hummingbird project, and the homeowner was incredibly kind and welcoming. This turned out to be the beginning of a wonderful trend, as so many of the people we've met through this project have been equally welcoming, supportive, and generous. This hummingbird was also the first to be captured using our handmade Hall trap! We had originally attempted to capture the bird using a handmade Dawkins trap but were unsuccessful because he struggled to locate the opening in the mesh to access the feeder. With our new and improved trap, we caught him right away! He remained at the homeowner's feeders throughout the winter and was last reported on 3/10/2026, before presumably beginning his spring migration."
   },
   {
     "species": "Ruby-throated",
