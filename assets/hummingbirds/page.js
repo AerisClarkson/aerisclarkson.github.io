@@ -8,6 +8,7 @@ const showAllButton = element("show-all");
 const resetButton = element("reset-map");
 let showAll = false;
 const ages = { HY: "Hatch year", AHY: "After hatch year", SY: "Second year", ASY: "After second year" };
+const recentCount = 4; // Birds shown before a visitor picks a county.
 const formatDate = date => new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
   year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
 });
@@ -80,7 +81,7 @@ function render() {
     ? [counties[selected]]
     : [...new Set(matching.map(bird => bird.county))].map(name => counties[name]).filter(Boolean));
   resetButton.hidden = !selected && !showAll;
-  element("gallery-title").textContent = selected ? selected + " County birds" : "Bird gallery";
+  element("gallery-title").textContent = selected ? selected + " County birds" : showAll ? "Bird gallery" : "Recently banded birds";
 
   scene.querySelectorAll(".marker").forEach(marker => marker.remove());
   for (const [name, [x, y]] of Object.entries(counties)) {
@@ -103,15 +104,16 @@ function render() {
     scene.append(marker);
   }
 
- const visible = (selected
-  ? matching.filter(bird => bird.county === selected)
-  : showAll ? matching : []
-).toSorted((a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0));
+  const photosFirst = birds => birds.toSorted((a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0));
+  const visible = selected ? photosFirst(matching.filter(bird => bird.county === selected))
+    : showAll ? photosFirst(matching)
+    : matching.filter(bird => bird.photos.length).toReversed()
+      .toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, recentCount);
   element("status").textContent = !records.length
     ? "The banding records could not be loaded."
     : selected || showAll
       ? visible.length + (visible.length === 1 ? " record" : " records") + (selected ? " in " + selected + " County" : "")
-      : "Choose a county on the map or select Show all birds.";
+      : "Choose a county on the map or select Show all birds to see more.";
   element("gallery").replaceChildren(...visible.map(bird => {
     const card = document.createElement("button");
     card.className = "card";
