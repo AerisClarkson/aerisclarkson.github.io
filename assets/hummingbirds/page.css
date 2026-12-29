@@ -24,8 +24,9 @@ section { margin-block: 2.5rem; }
   .map-scene { transition: none; }
 }
 .gallery-panel { min-width: 0; }
-.gallery-panel h3 { margin-top: 0; }
-.gallery-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+.gallery-panel h3 { margin-block: 0 .35rem; }
+#status { max-width: none; margin-block: 0 .9rem; }
+.gallery-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: .75rem 1rem; }
 .gallery-actions button { padding: .35rem .65rem; }
 .map img { width: 100%; height: auto; display: block; }
 .marker { position: absolute; transform: translate(-50%, -50%) scale(calc(1 / var(--map-scale, 1))); border-radius: 50%; width: 1.6rem; height: 1.6rem; padding: 0; }
