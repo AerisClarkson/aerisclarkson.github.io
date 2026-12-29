@@ -81,7 +81,6 @@ function render() {
     ? [counties[selected]]
     : [...new Set(matching.map(bird => bird.county))].map(name => counties[name]).filter(Boolean));
   resetButton.hidden = !selected && !showAll;
-  element("explorer").classList.toggle("is-recent", resetButton.hidden);
   element("gallery-title").textContent = selected ? selected + " County birds" : showAll ? "Bird gallery" : "Recently banded birds";
 
   scene.querySelectorAll(".marker").forEach(marker => marker.remove());
@@ -115,18 +114,28 @@ function render() {
     : selected || showAll
       ? visible.length + (visible.length === 1 ? " record" : " records") + (selected ? " in " + selected + " County" : "")
       : "Choose a county on the map or select Show all birds to see more.";
-  element("gallery").replaceChildren(...visible.map(bird => {
+  const cards = visible.map(bird => {
     const card = document.createElement("button");
     card.className = "card";
     const name = document.createElement("strong");
     name.textContent = bird.species + " Hummingbird";
     const details = document.createElement("span");
     details.textContent = bird.county + " County · " + formatDate(bird.date);
-    if (bird.photos.length) card.append(photo(bird.photos[0], ""));
+    if (bird.photos.length) {
+      card.append(photo(bird.photos[0], ""));
+    } else {
+      const empty = document.createElement("span");
+      empty.className = "no-photo";
+      empty.textContent = "No photo";
+      card.append(empty);
+    }
     card.append(name, details);
     card.addEventListener("click", () => showProfile(bird));
     return card;
-  }));
+  });
+  // The first two birds sit beside the map; the rest continue in rows below it.
+  element("gallery").replaceChildren(...cards.slice(0, 2));
+  element("gallery-more").replaceChildren(...cards.slice(2));
 }
 
 render();
