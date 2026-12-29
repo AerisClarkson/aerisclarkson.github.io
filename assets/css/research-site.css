@@ -41,6 +41,7 @@ p { max-width: 70ch; }
 .site-kicker { color: var(--site-link); font-weight: 650; }
 .site-lead { font-size: clamp(1.12rem, 2.6vw, 1.4rem); max-width: 55ch; }
 .site-section { margin-block-start: 3rem; }
+.site-stacked { margin-block-start: 1.25rem; }
 .site-panel { background: var(--site-panel); padding: clamp(1.1rem, 3vw, 1.7rem); border: 1px solid var(--site-border); border-radius: .65rem; }
 .site-panel h2, .site-panel h3 { margin-block-start: 0; }
 .site-figure { margin: 0; }
