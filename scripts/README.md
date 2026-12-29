@@ -11,3 +11,5 @@ Updates are run on request by Claude, using the owner's connected Google Drive.
 4. Check the map and gallery, show the owner what is new, and publish to `main` once they approve.
 
 Only species, county, date, age, sex, season, photos and story are published. Keep the log and its links out of this repository.
+
+When `page.css` or `page.js` changes, raise the `?v=` number on its link in `wintering-hummingbirds.html` so browsers load the new file right away.

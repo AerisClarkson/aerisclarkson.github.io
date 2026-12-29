@@ -24,7 +24,7 @@ section { margin-block: 2.5rem; }
   .map-scene { transition: none; }
 }
 .gallery-panel { min-width: 0; }
-.gallery-panel h3 { margin-block: 1.25rem .75rem; }
+.gallery-panel h3 { margin-block: 0 .35rem; }
 #status { max-width: none; margin-block: 0 .9rem; }
 .gallery-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: .75rem 1rem; }
 .gallery-actions button { padding: .35rem .65rem; }
@@ -80,4 +80,21 @@ summary { cursor: pointer; }
     vertical-align: top;
     overflow-wrap: anywhere;
   }
+}
+
+/* Before a county is chosen, line up the recent bird cards with the bottom of the map. */
+@media (min-width: 66rem) {
+  .explorer.is-recent {
+    display: grid;
+    grid-template-columns: 45% minmax(0, 1fr);
+    gap: 0 1.25rem;
+    align-items: stretch;
+  }
+  .is-recent > :first-child { display: contents; }
+  .is-recent .map { align-self: start; }
+  .is-recent > :first-child > p { grid-row: 2; margin-block-end: .75rem; }
+  .is-recent .gallery-panel { display: flex; flex-direction: column; }
+  .is-recent .gallery { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .is-recent .gallery .card { display: flex; flex-direction: column; width: auto; margin: 0; }
+  .is-recent .gallery .card img { flex: 1 1 0; min-height: 7rem; height: 0; aspect-ratio: auto; }
 }

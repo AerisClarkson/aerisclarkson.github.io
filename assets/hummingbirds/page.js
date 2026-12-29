@@ -8,7 +8,7 @@ const showAllButton = element("show-all");
 const resetButton = element("reset-map");
 let showAll = false;
 const ages = { HY: "Hatch year", AHY: "After hatch year", SY: "Second year", ASY: "After second year" };
-const recentCount = 4; // Birds shown before a visitor picks a county.
+const recentCount = 2; // Birds shown before a visitor picks a county.
 const formatDate = date => new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
   year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
 });
@@ -81,6 +81,7 @@ function render() {
     ? [counties[selected]]
     : [...new Set(matching.map(bird => bird.county))].map(name => counties[name]).filter(Boolean));
   resetButton.hidden = !selected && !showAll;
+  element("explorer").classList.toggle("is-recent", resetButton.hidden);
   element("gallery-title").textContent = selected ? selected + " County birds" : showAll ? "Bird gallery" : "Recently banded birds";
 
   scene.querySelectorAll(".marker").forEach(marker => marker.remove());
